@@ -4,6 +4,7 @@ import {
   Droplets,
   FileText,
   LayoutGrid,
+  Phone,
   Video,
   Building2,
   Users,
@@ -95,5 +96,13 @@ export const systems: SystemApp[] = [
     href: '#',
     icon: Calendar,
     color: 'from-amber-500 to-orange-600',
+  },
+  {
+    id: 'ramais',
+    name: 'Ramais',
+    description: 'Consulta de ramais telefônicos da secretaria',
+    href: '/ramais',
+    icon: Phone,
+    color: 'from-teal-500 to-emerald-600',
   },
 ]

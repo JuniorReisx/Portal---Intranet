@@ -33,3 +33,11 @@ export type Announcement = {
   href?: string
   tag?: string
 }
+
+export type RamaisEntry = {
+  id: string
+  setor: string
+  nome: string
+  ramal: string
+  telefone?: string
+}

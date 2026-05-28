@@ -1,5 +1,10 @@
 import { ArrowUpRight } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import type { SystemApp } from '../config/types'
+
+function isInternalRoute(href: string) {
+  return href.startsWith('/')
+}
 
 type Props = {
   system: SystemApp
@@ -37,6 +42,13 @@ export default function SystemCard({ system, compact = false, grid = false }: Pr
         <a href={system.href} target="_blank" rel="noopener noreferrer" className={className}>
           {inner}
         </a>
+      )
+    }
+    if (isInternalRoute(system.href)) {
+      return (
+        <Link to={system.href} className={className}>
+          {inner}
+        </Link>
       )
     }
     return (
@@ -79,6 +91,14 @@ export default function SystemCard({ system, compact = false, grid = false }: Pr
       <a href={system.href} target="_blank" rel="noopener noreferrer" className={className}>
         {content}
       </a>
+    )
+  }
+
+  if (isInternalRoute(system.href)) {
+    return (
+      <Link to={system.href} className={className}>
+        {content}
+      </Link>
     )
   }
 
